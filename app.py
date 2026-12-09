@@ -12,7 +12,41 @@ import plotly.graph_objects as go
 # 2. LEER EL CONJUNTO DE DATOS
 # ==========================================
 
-car_data = pd.read_csv("data/dataset_vehiculos.csv")
+
+import streamlit as st
+import pandas as pd
+import plotly.graph_objects as go
+
+# Leer el archivo detectando automáticamente el separador
+car_data = pd.read_csv(
+    "data/dataset_vehiculos.csv",
+    sep=None,
+    engine="python"
+)
+
+# Limpiar nombres de columnas
+car_data.columns = car_data.columns.str.strip()
+
+# Convertir las columnas numéricas
+columnas_numericas = [
+    "price",
+    "model_year",
+    "cylinders",
+    "odometer",
+    "days_listed"
+]
+
+for columna in columnas_numericas:
+    car_data[columna] = pd.to_numeric(
+        car_data[columna],
+        errors="coerce"
+    )
+
+# Eliminar registros sin precio o kilometraje
+car_data = car_data.dropna(
+    subset=["price", "odometer"]
+)
+
 
 
 # ==========================================
@@ -60,57 +94,48 @@ st.write("Columnas disponibles:", list(car_data.columns))
 # 6. BOTÓN PARA CONSTRUIR HISTOGRAMA
 # ==========================================
 
-hist_button = st.button("Construir histograma")
 
+hist_button = st.button("Construir histograma")
 
 if hist_button:
 
-    st.write(
-        "📈 Histograma de la distribución del kilometraje "
-        "de los vehículos."
-    )
+    st.write("Distribución del kilometraje de los vehículos")
 
-    # Crear histograma
     fig = go.Figure(
         data=[
             go.Histogram(
                 x=car_data["odometer"],
-                nbinsx=40,
-                marker_color="#3498DB"
+                nbinsx=40
             )
         ]
     )
 
-    # Personalizar gráfico
     fig.update_layout(
-        title="Distribución del kilometraje de los vehículos",
+        title="Distribución del kilometraje",
         xaxis_title="Kilometraje",
         yaxis_title="Cantidad de vehículos",
         template="plotly_white"
     )
 
-    # Mostrar gráfico
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
+    st.plotly_chart(fig, use_container_width=True)
 
 
 # ==========================================
 # 7. BOTÓN PARA CONSTRUIR GRÁFICO DE DISPERSIÓN
 # ==========================================
 
-scatter_button = st.button("Construir gráfico de dispersión")
 
+# BOTÓN PARA CONSTRUIR GRÁFICO DE DISPERSIÓN
+
+scatter_button = st.button("Construir gráfico de dispersión")
 
 if scatter_button:
 
     st.write(
-        "🔎 Gráfico de dispersión que muestra la relación "
-        "entre el precio y el kilometraje de los vehículos."
+        "Relación entre el precio y el kilometraje "
+        "de los vehículos"
     )
 
-    # Crear gráfico de dispersión
     fig = go.Figure(
         data=[
             go.Scatter(
@@ -118,7 +143,7 @@ if scatter_button:
                 y=car_data["price"],
                 mode="markers",
                 marker=dict(
-                    color="#E67E22",
+                    color="#3498DB",
                     size=6,
                     opacity=0.5
                 )
@@ -126,7 +151,6 @@ if scatter_button:
         ]
     )
 
-    # Personalizar gráfico
     fig.update_layout(
         title="Relación entre precio y kilometraje",
         xaxis_title="Kilometraje",
@@ -134,11 +158,11 @@ if scatter_button:
         template="plotly_white"
     )
 
-    # Mostrar gráfico
     st.plotly_chart(
         fig,
         use_container_width=True
     )
+
 
 
 # ==========================================
