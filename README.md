@@ -44,3 +44,11 @@ La aplicación incluye:
 El conjunto de datos se encuentra en:
 
 data/dataset_vehiculos.csv
+
+
+
+## Aplicación publicada
+
+Puedes visitar mi aplicación aquí:
+
+[Ver aplicación en Render](https://proyecto-7-1-jgnt.onrender.com)
