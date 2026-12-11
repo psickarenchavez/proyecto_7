@@ -22,13 +22,6 @@ La aplicación incluye:
   que compara el precio y el kilometraje.
 - Gráficos interactivos creados con Plotly.
 
-## Tecnologías utilizadas
-
-- Python
-- Pandas
-- Streamlit
-- Plotly
-
 ## Cómo ejecutar el proyecto
 
 1. Instalar las librerías necesarias:
@@ -39,16 +32,27 @@ La aplicación incluye:
 
    streamlit run app.py
 
-## Archivo de datos
-
-El conjunto de datos se encuentra en:
-
-data/dataset_vehiculos.csv
-
-
 
 ## Aplicación publicada
 
 Puedes visitar mi aplicación aquí:
 
 [Ver aplicación en Render](https://proyecto-7-1-jgnt.onrender.com)
+
+## 📊 Vista previa del dashboard
+
+![Dashboard de análisis de vehículos](images/dashboard.png)
+
+## 🛠️ Tecnologías y librerías utilizadas
+
+- **Python:** lenguaje de programación.
+- **Pandas:** manipulación y análisis de datos.
+- **Streamlit:** desarrollo de la aplicación web interactiva.
+- **Plotly:** creación de gráficos interactivos.
+
+## 📂 Archivos del proyecto
+
+- `app.py`: código principal de la aplicación.
+- `data/dataset_vehiculos.csv`: conjunto de datos utilizado.
+- `images/dashboard.png`: captura de pantalla del dashboard.
+- `requirements.txt`: librerías necesarias para ejecutar el proyecto.
