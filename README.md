@@ -41,7 +41,11 @@ Puedes visitar mi aplicación aquí:
 
 ## 📊 Vista previa del dashboard
 
-![Dashboard de análisis de vehículos](images/dashboard.png)
+![Dashboard](images/dashboard1.png)
+
+![Histograma](images/dashboard2.png)
+
+![Dispersión](images/dashboard3.png)
 
 ## 🛠️ Tecnologías y librerías utilizadas
 
